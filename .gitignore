@@ -1,0 +1,13 @@
+# 系统与编辑器临时文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Office 锁文件与临时文件
+~$*
+*.tmp
+*.bak
+
+# 本地草稿与导出目录
+.dump/
+*.log
