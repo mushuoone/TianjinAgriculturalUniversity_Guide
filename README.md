@@ -4,7 +4,7 @@
 ![Docs](https://img.shields.io/badge/docs-14%20pages-blue.svg)
 ![Forms](https://img.shields.io/badge/forms-A%2FB%2FC%2FD-brightgreen.svg)
 ![Scope](https://img.shields.io/badge/scope-software%20%2B%20patent-orange.svg)
-![Last commit](https://img.shields.io/github/last-commit/mushuoone/TianjinAgriculturalUniversity_SoftwareCopyright_Guide.svg)
+![Last commit](https://img.shields.io/github/last-commit/mushuoone/TianjinAgriculturalUniversity_Guide.svg)
 
 > 软件著作权与专利两条办理线，共用同一套「四张表 + 三个地点」——把校内审批的每一步写清楚：往哪走、先办谁、到哪个房间、找谁、说什么、交什么、带走什么。
 
