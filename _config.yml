@@ -1,0 +1,32 @@
+# GitHub Pages 构建设置
+# 依赖 GitHub Pages 白名单内的插件，无需 Gemfile
+title: 天津农学院 知识产权申请表格办理指南
+description: 软件著作权与专利两条办理线的四张表、三个地点与一条动线
+lang: zh-CN
+
+# 使用 GFM 解析器：表格、删除线、任务列表与 GitHub 渲染一致
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+
+plugins:
+  # 用 README.md 生成站点首页
+  - jekyll-readme-index
+  # 把 *.md 相对链接改写为 *.html，保证跨页跳转
+  - jekyll-relative-links
+  # 允许没有 front matter 的 Markdown 参与构建
+  - jekyll-optional-front-matter
+  # 没有一级标题时用文件名生成标题
+  - jekyll-titles-from-headings
+
+# 二进制表格与构建产物不进入站点
+exclude:
+  - forms/
+  - assets/**/*.docx
+  - assets/**/*.xlsx
+  - .github/
+  - .gitignore
+  - .markdownlint.json
+  - LICENSE
+  - README.md.bak

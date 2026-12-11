@@ -6,6 +6,10 @@
 ![Scope](https://img.shields.io/badge/scope-software%20%2B%20patent-orange.svg)
 ![Last commit](https://img.shields.io/github/last-commit/mushuoone/TianjinAgriculturalUniversity_Guide.svg)
 
+[![链接检查](https://github.com/mushuoone/TianjinAgriculturalUniversity_Guide/actions/workflows/links.yml/badge.svg)](https://github.com/mushuoone/TianjinAgriculturalUniversity_Guide/actions/workflows/links.yml)
+[![Markdown 规范](https://github.com/mushuoone/TianjinAgriculturalUniversity_Guide/actions/workflows/markdownlint.yml/badge.svg)](https://github.com/mushuoone/TianjinAgriculturalUniversity_Guide/actions/workflows/markdownlint.yml)
+[![GitHub Pages](https://github.com/mushuoone/TianjinAgriculturalUniversity_Guide/actions/workflows/pages.yml/badge.svg)](https://github.com/mushuoone/TianjinAgriculturalUniversity_Guide/actions/workflows/pages.yml)
+
 > 软件著作权与专利两条办理线，共用同一套「四张表 + 三个地点」——把校内审批的每一步写清楚：往哪走、先办谁、到哪个房间、找谁、说什么、交什么、带走什么。
 
 两个主题的骨架相同：四张表（A/B/C/D）、三个办事地点（敏学楼 612a、办公楼五楼、办公楼二楼）、一条不走回头路的动线。差别集中在 D 表：软著的 D 表由版权中心系统生成，专利的 D 表由科技处出具推荐意见，并因此多出「委托代理 / 自行申请」的路径选择。
@@ -13,7 +17,7 @@
 ## 两条办理线
 
 | | 软件著作权登记 | 专利申请 |
-|---|---|---|
+| --- | --- | --- |
 | **A 表** | 申请专利（知识产权登记）审批表，勾「软件著作权登记」 | 同一张表，勾「发明」 |
 | **B 表** | 事业单位法人证书、法人身份证使用申请表 | 同一张表 |
 | **C 表** | 用章申请单（2025） | 同一张表 |
@@ -27,7 +31,7 @@
 **软件著作权登记（6 篇）**
 
 | 章节 | 内容 | 适用时机 |
-|---|---|---|
+| --- | --- | --- |
 | [第一章 · 总览](docs/software/01-overview.md) | 四张表分工、四表流转全图、三个办事地点 | 办理前通读 |
 | [第二章 · A 表](docs/software/02-form-a.md) | 审批表用途、5 个步骤、逐栏要点 | 填表与学院、科技处签章 |
 | [第三章 · B 表](docs/software/03-form-b.md) | 法人证书申请表的 5 个步骤 | 与 A 表同时办理 |
@@ -38,7 +42,7 @@
 **专利申请（8 篇）**
 
 | 章节 | 内容 | 适用时机 |
-|---|---|---|
+| --- | --- | --- |
 | [第一章 · 总览](docs/patent/01-overview.md) | 四表分工、流转全图、三地点、**盖章签字总索引** | 办理前通读 |
 | [第二章 · A 表](docs/patent/02-form-a.md) | 审批表用途与逐栏填法 | 填表与签章 |
 | [第三章 · B 表](docs/patent/03-form-b.md) | 法人证书复印件的领取路径 | 与 A 表同时办理 |
@@ -65,14 +69,14 @@ A 表是前置门槛：A 表未获批准，B 表的事由、C 表的用印对象
 ## 三个办事地点（两条线共用）
 
 | 地点 | 位置 | 找谁 | 走法要点 |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 学院 | 敏学楼 612a | 胡老师、黄老师 | A、B 两表的学院环节一次办完 |
 | 科技处 | 办公楼五楼 | 边老师 | **必须走右侧楼道**，左侧只到四楼 |
 | 校长办公室 | 办公楼二楼 | 校办工作人员 | 校领导签字在校办内部流转，常需 1—3 个工作日 |
 
 ## 仓库结构
 
-```
+```text
 .
 ├── README.md                     总入口：两条线的对比与导航
 ├── docs/
@@ -87,14 +91,27 @@ A 表是前置门槛：A 表未获批准，B 表的事由、C 表的用印对象
 └── assets/
     ├── software/                 软著插图 6 张
     └── patent/                   专利插图 9 张
-```
-
+```text
 ## 怎么用
 
 1. **先定线**：软著走 [软著总览](docs/software/01-overview.md)，专利走 [专利总览](docs/patent/01-overview.md)；两者可并行，但学院与科技处两站可以合并到同一趟。
 2. **备表**：从 `forms/software/` 或 `forms/patent/` 下载模板，按各章「逐栏填写要点」填写。
 3. **办理**：出门当天只看对应章节的流程图与步骤，配合各章「路线与清单」核对物品。
 4. **归档**：软著记 **申请号** 与 **流水号**；专利记 **受理通知书号** 与 **申请号**——查询、补正、领证都靠这两个号。
+
+## 自动化
+
+三条 GitHub Actions，均在 push 到 `main` 时运行，成本为零（公开仓库的标准 runner 不计分钟）。
+
+| 工作流 | 作用 | 触发 |
+|---|---|---|
+| [`links.yml`](.github/workflows/links.yml) | lychee 检查全仓相对链接、锚点与外部链接，坏链直接失败 | push / PR |
+| [`markdownlint.yml`](.github/workflows/markdownlint.yml) | markdownlint-cli2 校验标题层级、表格与代码围栏（中文文档已关掉行宽规则） | push / PR |
+| [`pages.yml`](.github/workflows/pages.yml) | 用 Jekyll 把仓库构建成静态站点并发布到 GitHub Pages | push / 手动 |
+
+Pages 站点：<https://mushuoone.github.io/TianjinAgriculturalUniversity_Guide/>　首次启用需在 Settings → Pages 将 Source 设为「GitHub Actions」。
+
+文档规范统一在 [`.markdownlint.json`](.markdownlint.json)：关闭 MD013（行宽）与 MD033（内联 HTML），保留表格与标题相关规则；表格分隔行统一为 `| --- |` 形式。
 
 ## 脱敏说明
 

@@ -1,0 +1,30 @@
+name: 链接检查
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    name: 相对链接与外部链接
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # 检查全部 Markdown 中的链接。排除 img.shields.io：徽章由第三方 CDN 提供，
+      # 偶发 5xx 会误报；徽章本身已在本地验证可访问。
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --accept 200,204,301,302,403,429
+            --max-retries 3
+            --exclude 'img\.shields\.io'
+            --exclude-path node_modules
+            './**/*.md'
+          fail: true

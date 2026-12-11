@@ -11,3 +11,10 @@ desktop.ini
 # 本地草稿与导出目录
 .dump/
 *.log
+
+# Jekyll / Pages 构建产物
+_site/
+.jekyll-cache/
+.sass-cache/
+Gemfile.lock
+

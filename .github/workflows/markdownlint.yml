@@ -1,0 +1,23 @@
+name: Markdown 规范
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: markdownlint-cli2
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      # 版本与本地验证一致，避免规则升级后突然报错
+      - run: npx --yes markdownlint-cli2@0.24.2 "**/*.md"
