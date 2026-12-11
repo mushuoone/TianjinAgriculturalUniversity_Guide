@@ -1,5 +1,6 @@
 # 天津农学院 知识产权申请表格办理指南
 
+[![在线浏览](https://img.shields.io/badge/在线浏览-mushuo.site-2ea44f.svg)](https://mushuo.site/TianjinAgriculturalUniversity_Guide/)
 ![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)
 ![Docs](https://img.shields.io/badge/docs-14%20pages-blue.svg)
 ![Forms](https://img.shields.io/badge/forms-A%2FB%2FC%2FD-brightgreen.svg)
@@ -13,6 +14,8 @@
 > 软件著作权与专利两条办理线，共用同一套「四张表 + 三个地点」——把校内审批的每一步写清楚：往哪走、先办谁、到哪个房间、找谁、说什么、交什么、带走什么。
 
 两个主题的骨架相同：四张表（A/B/C/D）、三个办事地点（敏学楼 612a、办公楼五楼、办公楼二楼）、一条不走回头路的动线。差别集中在 D 表：软著的 D 表由版权中心系统生成，专利的 D 表由科技处出具推荐意见，并因此多出「委托代理 / 自行申请」的路径选择。
+
+> **在线阅读**　<https://mushuo.site/TianjinAgriculturalUniversity_Guide/>　手机上翻阅更省事，正文页可逐章跳转。
 
 ## 两条办理线
 
@@ -109,7 +112,9 @@ A 表是前置门槛：A 表未获批准，B 表的事由、C 表的用印对象
 | [`markdownlint.yml`](.github/workflows/markdownlint.yml) | markdownlint-cli2 校验标题层级、表格与代码围栏（中文文档已关掉行宽规则） | push / PR |
 | [`pages.yml`](.github/workflows/pages.yml) | 用 Jekyll 把仓库构建成静态站点并发布到 GitHub Pages | push / 手动 |
 
-Pages 站点：<https://mushuoone.github.io/TianjinAgriculturalUniversity_Guide/>　首次启用需在 Settings → Pages 将 Source 设为「GitHub Actions」。
+Pages 站点（自定义域名）：<https://mushuo.site/TianjinAgriculturalUniversity_Guide/>
+
+同一份内容在两种界面下都可读：GitHub 仓库页适合看 diff 与提交记录，Pages 站点适合在手机上逐章翻阅——README 会自动成为站点首页，正文里的 `*.md` 链接在构建时改写为 `.html`。
 
 文档规范统一在 [`.markdownlint.json`](.markdownlint.json)：关闭 MD013（行宽）与 MD033（内联 HTML），保留表格与标题相关规则；表格分隔行统一为 `| --- |` 形式。
 
